@@ -1,0 +1,1 @@
+{"app": "cn.petride.preview", "build": 6, "version": "0.6", "sha256": "0193e66cf817bb7269f80c3192fe2ead887e9fd826c201c435feb7e10e5bb82c", "signer": "aeb7cbcfea60e545fa9d7a508976f327286ea615c0a114aeb83ca66a10564e53", "notes": "林间溪谷增加木制吊桥和随风摆动的植被，优化起身蹬车和踏频过渡。支持后续兼容版本的增量资源更新。", "file": "ride-6.apk", "deltaFrom": 5, "deltaBytes": 123156, "contentApi": 1}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>萌宠骑行 · 安卓下载</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff9eb;color:#38243e;font:600 16px/1.6 system-ui}
+header{background:#a5def5 url(grove.jpg) center/cover;position:relative;isolation:isolate;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:#fffceb39;z-index:-1}
+main,section{margin:auto;max-width:1100px;padding:40px 6%}
+main{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:68vh}
+.rider{position:absolute;right:4%;bottom:12%;width:43%;filter:drop-shadow(0 16px 10px #29214366);z-index:-1}
+h1{margin:0 0 24px;line-height:1.05;font-weight:1000;font-size:96px;color:#ffdf4b;transform:rotate(-6deg) skew(-7deg);paint-order:stroke fill;-webkit-text-stroke:12px #452340;text-shadow:0 9px #452340}
+h1 span{display:block;color:#ff78a8;margin-left:54px}
+a{display:inline-block;text-decoration:none;color:white;background:#da295e;border:3px solid #452340;border-radius:40px;padding:11px 35px;font-size:21px;font-weight:900;box-shadow:0 5px #452340}
+a:hover{background:#b61b53}
+small{margin-top:15px;color:white;text-shadow:0 1px 4px black;paint-order:stroke fill;-webkit-text-stroke:3px #40284a}
+.qr{width:100px;position:absolute;bottom:18px;right:18px}
+h2{margin:0;font-size:26px}
+picture img{width:100%;display:block;margin:22px auto}
+code{overflow-wrap:anywhere}
+@media(max-width:680px){
+main{align-items:center;padding:28px 12px}
+h1{font-size:54px;-webkit-text-stroke:7px;text-shadow:0 5px #452340}
+h1 span{display:inline;margin:0}
+.rider{position:static;width:min(80%,310px);margin:0 0 18px}
+.qr{display:none}
+section{padding-top:24px}
+}
+</style>
+<header><main>
+<h1>萌宠<span>骑行</span></h1>
+<img class="rider" alt="月芽骑行" src="cover-bike.webp">
+<a href="ride-6.apk" download>下载安卓测试版</a>
+<small>v0.6　·　85.0 MB　·　Android 8.0 及以上</small>
+<img class="qr" src="scan.png" alt="扫码打开下载页">
+</main></header>
+<section><h2>本次更新　v0.6</h2><p>林间溪谷增加木制吊桥和随风摆动的植被，优化起身蹬车和踏频过渡。支持后续兼容版本的增量资源更新。</p>
+<picture><source media="(max-width:680px)" srcset="forest405.jpg"><img src="forest1280.jpg" alt="林间溪谷答题路段实机画面"></picture>
+<details><summary>安装包 SHA-256 校验值</summary><code>0193e66cf817bb7269f80c3192fe2ead887e9fd826c201c435feb7e10e5bb82c</code></details></section>
+</html>
