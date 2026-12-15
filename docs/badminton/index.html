@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <title>羽球争锋3D | 3D 羽毛球单打</title>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="icon" href="data:," />
+  <script src="vendor/peerjs.min.js"></script><script src="pair.js"></script></head>
+  <body>
+    <main id="home">
+      <div id="showcase"><canvas id="venue"></canvas><canvas id="court"></canvas></div>
+      <header>
+        <div class="brand">
+          <svg width="42" height="36" viewBox="0 0 46 40" fill="currentColor">
+            <path
+              d="M3 26 16 2H5L0 21zm4 2L24 2h11L12 31zm8 5L40 5l5 10-26 21zM2 29c-6 8 6 15 11 7z"
+            /></svg
+          >羽球争锋3D
+        </div>
+        <div class="row">
+          <span id="status">单机版</span><button class="guide">新手指南</button
+          ><button id="commentary" aria-pressed="true">解说 开</button
+          ><button class="audio">声音 开</button>
+        </div>
+      </header>
+      <div class="deck">
+        <button id="community" hidden aria-label="放大游戏体验交流群二维码">
+          <img src="community.webp" alt="游戏体验交流群微信二维码" />
+          <span>体验交流/协作开发<br>请加vx群<small>点击放大</small></span>
+        </button>
+        <section class="profile">
+          <div class="info">
+            <div class="eyebrow" id="code"></div>
+            <h1 id="playerName"></h1>
+            <h3 id="style"></h3>
+            <p id="desc"></p>
+            <div id="bars"></div>
+          </div>
+          <span class="drag">↔　拖动旋转</span>
+          <div id="roster"></div>
+        </section>
+        <section class="menu">
+          <div class="tabs">
+            <button data-tab="local" class="on">单人模式</button>
+          </div>
+          <div class="section">
+            <div class="row form">
+              <label
+                >昵称 · 修改后按回车保存<input id="nick" maxlength="12" autocomplete="off" /></label
+              ><label>场馆<select id="courtMap"><option value="bj" selected>08北京奥运</option><option value="eng">2021年全英公开赛</option></select></label>
+              <label
+                >赛制<select id="goal">
+                  <option value="7">7 分</option>
+                  <option value="11" selected>11 分</option>
+                  <option value="21">21 分</option>
+                </select></label
+              >
+            </div>
+            <div id="online" hidden>
+              <div id="host" hidden>
+                <div class="row spread">
+                  <strong id="roomCode"></strong><button id="cancelRoom">关闭房间</button>
+                </div>
+                <div class="row">
+                  <input id="url" readonly aria-label="房间链接" /><button id="share">
+                    复制链接
+                  </button>
+                </div>
+              </div>
+              <div id="browse">
+                <div class="row">
+                  <button id="create" class="primary grow">＋ 创建房间</button
+                  ><button id="quick">人机练习</button>
+                </div>
+                <form class="row" id="joinByCode">
+                  <input id="joinCode" autocomplete="off" placeholder="输入 8 位房间号" aria-label="房间号" required>
+                  <button type="submit">申请加入</button>
+                </form>
+                <div id="invitation" hidden></div>
+              </div>
+              <div id="offers" aria-live="polite"></div>
+              <section id="chat" aria-label="大厅讨论区">
+                <h4>大厅讨论区 <small>公开发言 · 最近 100 条</small></h4>
+                <div id="recruitments"></div>
+                <div id="messages" role="log" aria-label="大厅消息"></div>
+                <form id="chatForm" class="row">
+                  <input id="chatInput" class="grow" maxlength="120" autocomplete="off"
+                    placeholder="和球友聊聊，回车发送" aria-label="大厅发言" />
+                  <button class="primary" disabled>发送</button>
+                </form>
+              </section>
+              <div class="hallGrid">
+                <section>
+                  <h4>在线球友 <b id="total">0</b></h4>
+                  <div id="people"></div>
+                </section>
+                <section>
+                  <h4>全部房间 <b id="count">0</b><small id="playing"></small></h4>
+                  <div id="rooms"></div>
+                </section>
+              </div>
+              <small class="rules">房间公开可见，加入需房主同意。比赛开始后可自由观战。</small>
+            </div>
+
+            <div id="local">
+              <div class="row form">
+                <label>对手<select id="rival"></select></label
+                ><label
+                  >难度<select id="level">
+                    <option value="0">入门</option>
+                    <option value="1" selected>进阶</option>
+                    <option value="2">专业</option>
+                  </select></label
+                >
+              </div>
+              <button class="wide phone-open" type="button" title="手机当球拍，扫码连接" data-idle="手机当球拍 · 扫码连接">
+                手机当球拍 · 扫码连接
+              </button>
+              <button id="start" class="primary wide">开始单打　→</button>
+            </div>
+          </div>
+          <div class="settings">
+            <label><input type="checkbox" id="assist" checked /> 辅助跑位</label
+            ><label><input type="checkbox" id="hint" checked /> 落点提示</label
+            ><label><input type="checkbox" id="lite" /> 流畅画质</label>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span>羽球争锋3D　 /　 单打　 •　 本地离线版</span>
+      </footer>
+    </main>
+    <main id="game" hidden>
+      <div id="surface"></div>
+      <div id="board">
+        <div class="event" aria-hidden="true">
+          <svg viewBox="0 0 40 40">
+            <defs><path id="petal" d="M20 16L14 11L19 2L27 4L24 11Z" /></defs>
+            <use href="#petal" transform="rotate(0 20 20)" />
+            <use href="#petal" transform="rotate(45 20 20)" />
+            <use href="#petal" transform="rotate(90 20 20)" />
+            <use href="#petal" transform="rotate(135 20 20)" />
+            <use href="#petal" transform="rotate(180 20 20)" />
+            <use href="#petal" transform="rotate(225 20 20)" />
+            <use href="#petal" transform="rotate(270 20 20)" />
+            <use href="#petal" transform="rotate(315 20 20)" />
+          </svg>
+        </div>
+        <div class="line" id="line0"></div>
+        <div class="line" id="line1"></div>
+        <div id="detail"></div>
+        <div id="receipt"><strong id="last"></strong><small id="lastDetail"></small></div>
+      </div>
+      <div id="tools" class="row">
+        <button id="replay">回放 B</button
+        ><button id="gyro" aria-pressed="false" title="体感陀螺仪选落点">体感 关</button
+        ><button class="phone-open" type="button" title="手机当球拍，扫码连接" data-idle="手机当球拍">手机当球拍</button
+        ><button class="audio">声音 开</button><button class="guide" title="查看操作指南（H）">帮助 H</button
+        ><button id="back">退出</button>
+      </div>
+      <div id="signal"></div>
+      <div id="smashSpeed" hidden role="status">
+        <span id="smashLabel"></span>
+        <strong id="smashValue"></strong> <small>km/h</small>
+      </div>
+      <canvas
+        id="radar"
+        width="180"
+        height="362"
+        hidden
+        aria-label="第一人称场地与落点示意"
+      ></canvas>
+      <div id="action"></div>
+      <div id="keys"></div>
+      <div id="touch">
+        <div id="pad"><i></i></div>
+        <div id="touchAim"></div>
+      </div>
+    </main>
+    <div id="toast" hidden></div>
+    <div id="loader"><strong>羽球争锋3D</strong><span>正在装配球场与球员…</span></div>
+    <dialog id="dialog"></dialog>
+    <script src="vendor/qrcode.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <title>羽球争锋3D · 手机球拍</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="racket.css" />
+  <script src="vendor/peerjs.min.js"></script><script src="pair.js"></script></head>
+  <body>
+    <header class="top">
+      <div class="brand"><span class="mark">羽</span>羽球争锋3D<small>手机球拍</small></div>
+      <span id="status" class="status">等待连接</span>
+    </header>
+    <main>
+      <section id="entry" class="entry">
+        <h1>连接你的球拍</h1>
+        <p>在电脑上点「手机当球拍」，用手机扫描二维码。也可以粘贴电脑上的完整配对串。</p>
+        <form id="joinForm">
+          <input
+            id="pairing"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="配对码.密钥"
+            aria-label="完整配对串"
+          />
+          <button type="submit">连接</button>
+        </form>
+        <p id="entryMessage" class="note" role="status"></p>
+        <p class="note">手机和电脑要连同一个 Wi-Fi。没看到二维码，就在电脑游戏页点「手机当球拍」。</p>
+      </section>
+      <section id="pad" class="pad" hidden>
+        <div id="welcome" class="welcome">
+          <h1>手机就是你的球拍</h1>
+          <p>握稳手机，看电脑屏幕。倾斜手机选落点，挥动手机击球；也可以直接点下方的球路按钮。</p>
+          <ol class="steps">
+            <li>点「开启体感」，允许「动作与方向」和「运动与健身」权限。</li>
+            <li>握稳手机，点「校准中心」。</li>
+            <li>比赛时：倾斜选落点，挥手机或点按钮击球。</li>
+          </ol>
+          <div class="buttons">
+            <button id="motionBtn" class="primary" type="button">开启体感</button>
+            <button id="touchBtn" type="button">只用触屏</button>
+          </div>
+          <p id="secureNote" class="note"></p>
+          <p id="welcomeMessage" class="note" role="status"></p>
+        </div>
+        <div id="control" hidden>
+          <div class="courtWrap">
+            <div id="court" role="application" aria-label="对手半场落点，上方底线，下方球网">
+              <span class="lineH"></span><span class="lineV"></span>
+              <i id="target"></i>
+              <span class="baseline">底线</span><span class="netline">球网</span>
+            </div>
+            <div class="aimRow">
+              <span id="aimHint">倾斜手机选落点</span>
+              <button id="calibrateQuick" type="button">校准中心</button>
+            </div>
+          </div>
+          <div class="swingBar">
+            <label class="switch"
+              ><input type="checkbox" id="swingToggle" checked /><span>挥拍击球</span></label
+            >
+            <label class="swingKind"
+              >挥拍球路
+              <select id="swingKind">
+                <option value="auto">自动</option>
+                <option value="smash">杀/扑</option>
+                <option value="clear">高/挑</option>
+                <option value="drop">吊/放</option>
+              </select>
+            </label>
+          </div>
+          <div class="shotRow" role="group" aria-label="击球">
+            <button type="button" data-shot="smash"><b>杀/扑</b><small>高点重杀</small></button>
+            <button type="button" data-shot="clear"><b>高/挑</b><small>送后场</small></button>
+            <button type="button" data-shot="drop"><b>吊/放</b><small>控网前</small></button>
+            <button type="button" data-shot="dive"><b>鱼跃</b><small>救球</small></button>
+          </div>
+          <details class="settings">
+            <summary>设置与校准</summary>
+            <div class="settingRow">
+              <button id="calibrate" type="button">校准中心</button>
+              <button id="motionToggle" type="button">开启体感</button>
+            </div>
+            <label>体感灵敏度 <input id="sensitivity" type="range" min="1.2" max="4.5" step="0.1" value="2.6" /></label>
+            <label>挥拍灵敏度 <input id="swingSensitivity" type="range" min="0.6" max="1.8" step="0.1" value="1" /></label>
+            <label class="switch"
+              ><input type="checkbox" id="vibrate" checked /><span>击球震动</span></label
+            >
+            <p id="motionState">当前为触屏模式</p>
+            <p id="settingsSecure" class="note"></p>
+            <p class="help">
+              体感必须用 HTTPS。触屏模式照常可以控制落点和使用全部球路按钮；局域网 HTTP 地址下只能触屏。
+              校准：握稳当前姿势后点「校准中心」。
+            </p>
+            <button id="disconnect" class="danger" type="button">断开连接</button>
+          </details>
+          <p id="message" role="status"></p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="racket.js"></script>
+  </body>
+</html>
